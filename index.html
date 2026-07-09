@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>지방 소화와 흡수 가상실험</title>
+<style>
+body{margin:0;font-family:Arial,sans-serif;background:#fff7ed;text-align:center;}
+h1{color:#b45309;}
+#lab{width:950px;max-width:96vw;height:620px;margin:12px auto;background:white;border:4px solid #f0b36d;border-radius:24px;position:relative;overflow:hidden;}
+#bodyMap{position:absolute;left:30px;top:55px;width:260px;height:500px;border-radius:130px;background:#fff1e6;border:3px solid #f4b183;}
+.organLabel{position:absolute;font-weight:bold;color:#6b3f22;}
+.mouth{left:108px;top:35px}.esophagus{left:105px;top:115px}.stomach{left:105px;top:220px}.smallIntestine{left:100px;top:330px}.largeIntestine{left:100px;top:410px}.anus{left:108px;top:475px}
+#tube{position:absolute;left:130px;top:88px;width:28px;height:145px;background:#f9a8a8;border-radius:20px;}
+#stomachShape{position:absolute;left:87px;top:205px;width:100px;height:95px;background:#fb7185;border-radius:55% 45% 55% 45%;}
+#smallShape{position:absolute;left:65px;top:315px;width:150px;height:85px;border:14px solid #fdba74;border-radius:35px;}
+#largeShape{position:absolute;left:58px;top:392px;width:165px;height:75px;border:15px solid #c084fc;border-radius:35px;}
+#anusShape{position:absolute;left:121px;top:470px;font-size:34px;}
+#main{position:absolute;left:320px;top:35px;width:600px;height:535px;border:3px dashed #f6c177;border-radius:22px;background:#fffaf3;}
+#stageTitle{font-size:28px;font-weight:bold;margin-top:16px;color:#7c2d12;}
+#scene{position:relative;height:365px;}
+#message{font-size:21px;margin:8px 25px;line-height:1.5;}
+button{font-size:18px;padding:10px 15px;margin:5px;border:0;border-radius:13px;background:#ffb347;cursor:pointer;}
+button:hover{background:#ff9f1c;}
+#concept{width:900px;max-width:94vw;margin:10px auto;padding:13px;background:#fff0cc;border-radius:16px;font-size:18px;line-height:1.5;}
+
+.bigMouth{position:absolute;left:150px;top:45px;width:300px;height:210px;background:#ffd1c7;border:5px solid #e98976;border-radius:45% 45% 55% 55%;}
+.bigMouth::after{content:"";position:absolute;left:55px;top:95px;width:190px;height:70px;background:#8b1e3f;border-radius:0 0 120px 120px;}
+.chewTop,.chewBottom{position:absolute;left:220px;width:160px;height:38px;background:white;border:3px solid #ddd;z-index:4;}
+.chewTop{top:90px;border-radius:0 0 20px 20px;}
+.chewBottom{top:205px;border-radius:20px 20px 0 0;}
+.chewingTop{animation:chewTop .35s 4 alternate;}
+.chewingBottom{animation:chewBottom .35s 4 alternate;}
+@keyframes chewTop{to{top:120px;}}
+@keyframes chewBottom{to{top:175px;}}
+.food{position:absolute;left:265px;top:145px;font-size:42px;z-index:6;}
+
+.esophagusScene{position:absolute;left:260px;top:35px;width:75px;height:300px;background:#fca5a5;border:5px solid #ef4444;border-radius:45px;}
+.esophagusScene::before{content:"식도";position:absolute;left:17px;top:-35px;font-weight:bold;color:#991b1b;font-size:24px;}
+.foodBolus{position:absolute;left:274px;top:55px;width:52px;height:43px;background:#ffe08a;border:3px solid #d97706;border-radius:50%;z-index:5;transition:all 1.5s ease;}
+.downMove{top:265px!important;}
+
+.stomachBig{position:absolute;left:195px;top:70px;width:210px;height:190px;background:#fda4af;border:5px solid #e11d48;border-radius:55% 45% 55% 45%;}
+.intestineBig{position:absolute;left:170px;top:85px;width:250px;height:170px;border:22px solid #fdba74;border-radius:55px;}
+.pancreas{position:absolute;left:115px;top:70px;width:110px;height:45px;background:#fde68a;border:4px solid #d97706;border-radius:40px;text-align:center;}
+.pancreas::after{content:"이자";font-weight:bold;line-height:45px;color:#92400e;}
+.pancreaticJuice{position:absolute;left:220px;top:90px;font-size:34px;animation:flow 1.2s infinite alternate;}
+@keyframes flow{to{left:330px;top:160px;}}
+.enzyme{position:absolute;left:205px;top:230px;background:#dbeafe;color:#1d4ed8;padding:8px 14px;border-radius:15px;font-weight:bold;font-size:24px;animation:pop .5s ease;}
+@keyframes pop{from{transform:scale(.2);opacity:0;}to{transform:scale(1);opacity:1;}}
+
+.fatArea{position:absolute;left:80px;top:270px;width:460px;display:flex;justify-content:center;align-items:center;flex-wrap:wrap;}
+.fatDrop{width:70px;height:70px;background:#facc15;border:4px solid #ca8a04;border-radius:50%;margin:8px;position:relative;}
+.fatDrop::after{content:"지방";position:absolute;left:17px;top:23px;font-weight:bold;color:#854d0e;}
+.smallFat{width:38px;height:38px;background:#fde047;border:3px solid #ca8a04;border-radius:50%;margin:6px;}
+.fattyAcid{width:90px;height:14px;background:#22c55e;border-radius:10px;margin:8px;position:relative;}
+.fattyAcid::after{content:"지방산";position:absolute;left:18px;top:-20px;font-size:14px;font-weight:bold;color:#166534;}
+.mono{width:42px;height:42px;background:#a855f7;border-radius:10px;margin:8px;position:relative;}
+.mono::after{content:"모노글리세리드";position:absolute;left:-30px;top:48px;font-size:13px;font-weight:bold;color:#6b21a8;width:110px;}
+.cut{font-size:30px;margin:0 5px;}
+.villus{position:absolute;left:180px;top:255px;width:230px;height:80px;background:#fed7aa;border-radius:50% 50% 0 0;border:4px solid #fb923c;}
+.lymph{position:absolute;left:125px;top:325px;width:350px;height:40px;background:#38bdf8;color:white;border-radius:25px;line-height:40px;font-weight:bold;}
+.absorb .fattyAcid,.absorb .mono{animation:absorb 1.5s forwards;}
+@keyframes absorb{to{transform:translateY(78px);opacity:.35;}}
+</style>
+</head>
+
+<body>
+<h1>🧈 지방 소화와 흡수 가상실험</h1>
+
+<div id="lab">
+  <div id="bodyMap">
+    <div id="tube"></div><div id="stomachShape"></div><div id="smallShape"></div><div id="largeShape"></div><div id="anusShape">🚽</div>
+    <div class="organLabel mouth">입</div><div class="organLabel esophagus">식도</div><div class="organLabel stomach">위</div>
+    <div class="organLabel smallIntestine">소장</div><div class="organLabel largeIntestine">대장</div><div class="organLabel anus">항문</div>
+  </div>
+
+  <div id="main">
+    <div id="stageTitle">1단계: 입</div>
+    <div id="scene"></div>
+    <div id="message">버터가 입으로 들어왔어요. 씹기 버튼을 눌러 음식물과 섞어 봅시다.</div>
+  </div>
+</div>
+
+<div>
+  <button id="actionBtn" onclick="action()">씹기</button>
+  <button onclick="next()">다음 단계</button>
+  <button onclick="reset()">처음부터</button>
+</div>
+
+<div id="concept">
+  입: 지방은 입에서 주로 잘게 섞이고 이동할 준비를 합니다.
+</div>
+
+<script>
+let step = 0;
+
+const titles = [
+  "1단계: 입",
+  "2단계: 식도",
+  "3단계: 위 통과",
+  "4단계: 소장 - 지방 방울",
+  "5단계: 소장 - 이자액 라이페이스",
+  "6단계: 지방산과 모노글리세리드",
+  "7단계: 흡수"
+];
+
+const messages = [
+  "버터가 입으로 들어왔어요. 씹기 버튼을 눌러 음식물과 섞어 봅시다.",
+  "버터가 섞인 음식물이 식도로 내려갑니다.",
+  "위에서는 지방이 주로 통과하고, 본격적인 지방 소화는 소장에서 일어납니다.",
+  "소장에 도착한 지방은 큰 지방 방울 형태로 보입니다.",
+  "이자가 이자액을 소장으로 보내고, 라이페이스가 지방을 분해합니다.",
+  "지방이 지방산과 모노글리세리드로 분리되었습니다.",
+  "지방산과 모노글리세리드가 소장 융털로 흡수됩니다."
+];
+
+const concepts = [
+  "입: 지방은 입에서 주로 잘게 섞이고 이동할 준비를 합니다.",
+  "식도: 음식물은 연동운동으로 위까지 이동합니다.",
+  "위: 지방 소화는 주로 소장에서 일어나며, 위에서는 본격적인 분해가 크지 않습니다.",
+  "소장: 지방은 큰 지방 방울 형태로 존재합니다.",
+  "소장: 이자액 속 라이페이스는 지방을 지방산과 모노글리세리드로 분해합니다.",
+  "정리: 지방은 지방산과 모노글리세리드로 분해되어 흡수될 수 있습니다.",
+  "흡수: 지방산과 모노글리세리드는 소장 융털로 흡수됩니다. 이후 림프관을 통해 이동하는 과정으로 설명할 수 있습니다."
+];
+
+const buttons = ["씹기","식도로 넘기기","위 통과","지방 방울 보기","라이페이스 작용","분해 확인","흡수하기"];
+
+function fatDrops(){
+  return `<div class="fatDrop"></div><div class="fatDrop"></div><div class="fatDrop"></div>`;
+}
+function smallFatDrops(){
+  return `<div class="smallFat"></div><div class="smallFat"></div><div class="smallFat"></div><div class="smallFat"></div><div class="smallFat"></div>`;
+}
+function products(){
+  return `
+    <div class="fattyAcid"></div><div class="fattyAcid"></div><div class="fattyAcid"></div>
+    <span class="cut">+</span>
+    <div class="mono"></div><div class="mono"></div>
+  `;
+}
+
+function render(){
+  document.getElementById("stageTitle").innerText = titles[step];
+  document.getElementById("message").innerText = messages[step];
+  document.getElementById("concept").innerText = concepts[step];
+  document.getElementById("actionBtn").innerText = buttons[step];
+
+  const scene = document.getElementById("scene");
+
+  if(step===0){
+    scene.innerHTML = `
+      <div class="bigMouth"></div>
+      <div class="chewTop"></div>
+      <div class="chewBottom"></div>
+      <div class="food">🧈</div>
+    `;
+  }
+
+  if(step===1){
+    scene.innerHTML = `
+      <div class="esophagusScene"></div>
+      <div class="foodBolus" id="bolus"></div>
+    `;
+  }
+
+  if(step===2){
+    scene.innerHTML = `
+      <div class="stomachBig"></div>
+      <div class="fatArea">${fatDrops()}</div>
+    `;
+  }
+
+  if(step===3){
+    scene.innerHTML = `
+      <div class="intestineBig"></div>
+      <div class="fatArea">${fatDrops()}</div>
+    `;
+  }
+
+  if(step===4){
+    scene.innerHTML = `
+      <div class="intestineBig"></div>
+      <div class="pancreas"></div>
+      <div class="pancreaticJuice">💧이자액</div>
+      <div class="enzyme">라이페이스 ✂️</div>
+      <div class="fatArea">${fatDrops()}</div>
+    `;
+  }
+
+  if(step===5){
+    scene.innerHTML = `
+      <div class="intestineBig"></div>
+      <div class="enzyme">라이페이스 ✂️</div>
+      <div class="fatArea">${products()}</div>
+    `;
+  }
+
+  if(step===6){
+    scene.innerHTML = `
+      <div class="intestineBig"></div>
+      <div class="villus"></div>
+      <div class="lymph">림프관</div>
+      <div class="fatArea absorb">${products()}</div>
+    `;
+  }
+}
+
+function action(){
+  const msg = document.getElementById("message");
+
+  if(step===0){
+    document.querySelector(".chewTop").classList.add("chewingTop");
+    document.querySelector(".chewBottom").classList.add("chewingBottom");
+    document.querySelector(".food").innerHTML = "🟡 🟡 🟡";
+    document.querySelector(".food").style.fontSize = "32px";
+    document.querySelector(".food").style.left = "245px";
+    msg.innerText = "버터가 음식물과 섞여 작은 지방 덩어리처럼 보입니다.";
+  }
+
+  if(step===1){
+    document.getElementById("bolus").classList.add("downMove");
+    msg.innerText = "지방이 섞인 음식물이 식도를 따라 내려갑니다.";
+  }
+
+  if(step===2){
+    msg.innerText = "위에서는 지방이 본격적으로 지방산과 모노글리세리드로 분해되지는 않습니다.";
+  }
+
+  if(step===3){
+    document.querySelector(".fatArea").innerHTML = smallFatDrops();
+    msg.innerText = "소장에 도착한 지방 방울을 작게 나누어 관찰합니다.";
+  }
+
+  if(step===4){
+    document.querySelector(".fatArea").innerHTML = products();
+    msg.innerText = "라이페이스가 지방을 지방산과 모노글리세리드로 분해했습니다.";
+  }
+
+  if(step===5){
+    msg.innerText = "지방산과 모노글리세리드가 만들어졌습니다. 이제 흡수될 수 있습니다.";
+  }
+
+  if(step===6){
+    document.querySelector(".fatArea").classList.add("absorb");
+    msg.innerText = "지방산과 모노글리세리드가 소장 융털로 흡수됩니다.";
+  }
+}
+
+function next(){
+  if(step < 6){
+    step++;
+    render();
+  }
+}
+
+function reset(){
+  step = 0;
+  render();
+}
+
+render();
+</script>
+</body>
+</html>
