@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>녹말 소화와 흡수 가상실험</title>
+<style>
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#fff7ed;
+  text-align:center;
+}
+h1{color:#b45309;}
+#lab{
+  width:950px;
+  max-width:96vw;
+  height:620px;
+  margin:12px auto;
+  background:white;
+  border:4px solid #f0b36d;
+  border-radius:24px;
+  position:relative;
+  overflow:hidden;
+}
+#bodyMap{
+  position:absolute;
+  left:30px;
+  top:55px;
+  width:260px;
+  height:500px;
+  border-radius:130px;
+  background:#fff1e6;
+  border:3px solid #f4b183;
+}
+.organLabel{
+  position:absolute;
+  font-weight:bold;
+  color:#6b3f22;
+}
+.mouth{left:108px; top:35px;}
+.esophagus{left:105px; top:115px;}
+.stomach{left:105px; top:220px;}
+.smallIntestine{left:100px; top:330px;}
+.largeIntestine{left:100px; top:410px;}
+.anus{left:108px; top:475px;}
+
+#tube{
+  position:absolute;
+  left:130px;
+  top:88px;
+  width:28px;
+  height:145px;
+  background:#f9a8a8;
+  border-radius:20px;
+}
+#stomachShape{
+  position:absolute;
+  left:87px;
+  top:205px;
+  width:100px;
+  height:95px;
+  background:#fb7185;
+  border-radius:55% 45% 55% 45%;
+}
+#smallShape{
+  position:absolute;
+  left:65px;
+  top:315px;
+  width:150px;
+  height:85px;
+  border:14px solid #fdba74;
+  border-radius:35px;
+}
+#largeShape{
+  position:absolute;
+  left:58px;
+  top:392px;
+  width:165px;
+  height:75px;
+  border:15px solid #c084fc;
+  border-radius:35px;
+}
+#anusShape{
+  position:absolute;
+  left:121px;
+  top:470px;
+  font-size:34px;
+}
+
+#main{
+  position:absolute;
+  left:320px;
+  top:35px;
+  width:600px;
+  height:535px;
+  border:3px dashed #f6c177;
+  border-radius:22px;
+  background:#fffaf3;
+}
+#stageTitle{
+  font-size:28px;
+  font-weight:bold;
+  margin-top:16px;
+  color:#7c2d12;
+}
+#scene{
+  position:relative;
+  height:365px;
+}
+#message{
+  font-size:21px;
+  margin:8px 25px;
+  line-height:1.5;
+}
+
+button{
+  font-size:18px;
+  padding:10px 15px;
+  margin:5px;
+  border:0;
+  border-radius:13px;
+  background:#ffb347;
+  cursor:pointer;
+}
+button:hover{background:#ff9f1c;}
+
+#concept{
+  width:900px;
+  max-width:94vw;
+  margin:10px auto;
+  padding:13px;
+  background:#fff0cc;
+  border-radius:16px;
+  font-size:18px;
+  line-height:1.5;
+}
+
+/* 입 */
+.bigMouth{
+  position:absolute;
+  left:150px;
+  top:45px;
+  width:300px;
+  height:210px;
+  background:#ffd1c7;
+  border:5px solid #e98976;
+  border-radius:45% 45% 55% 55%;
+}
+.bigMouth::after{
+  content:"";
+  position:absolute;
+  left:55px;
+  top:95px;
+  width:190px;
+  height:70px;
+  background:#8b1e3f;
+  border-radius:0 0 120px 120px;
+}
+.chewTop,.chewBottom{
+  position:absolute;
+  left:220px;
+  width:160px;
+  height:38px;
+  background:white;
+  border:3px solid #ddd;
+  z-index:4;
+}
+.chewTop{
+  top:90px;
+  border-radius:0 0 20px 20px;
+}
+.chewBottom{
+  top:205px;
+  border-radius:20px 20px 0 0;
+}
+.chewingTop{animation:chewTop .35s 4 alternate;}
+.chewingBottom{animation:chewBottom .35s 4 alternate;}
+
+@keyframes chewTop{to{top:120px;}}
+@keyframes chewBottom{to{top:175px;}}
+
+.food{
+  position:absolute;
+  left:265px;
+  top:145px;
+  font-size:42px;
+  z-index:6;
+}
+
+/* 식도 */
+.esophagusScene{
+  position:absolute;
+  left:260px;
+  top:35px;
+  width:75px;
+  height:300px;
+  background:#fca5a5;
+  border:5px solid #ef4444;
+  border-radius:45px;
+}
+.esophagusScene::before{
+  content:"식도";
+  position:absolute;
+  left:17px;
+  top:-35px;
+  font-weight:bold;
+  color:#991b1b;
+  font-size:24px;
+}
+.foodBolus{
+  position:absolute;
+  left:274px;
+  top:55px;
+  width:52px;
+  height:43px;
+  background:#f5deb3;
+  border:3px solid #c08457;
+  border-radius:50%;
+  z-index:5;
+  transition:all 1.5s ease;
+}
+.downMove{
+  top:265px !important;
+}
+
+/* 위, 소장 */
+.stomachBig{
+  position:absolute;
+  left:195px;
+  top:70px;
+  width:210px;
+  height:190px;
+  background:#fda4af;
+  border:5px solid #e11d48;
+  border-radius:55% 45% 55% 45%;
+}
+.intestineBig{
+  position:absolute;
+  left:170px;
+  top:85px;
+  width:250px;
+  height:170px;
+  border:22px solid #fdba74;
+  border-radius:55px;
+}
+.pancreas{
+  position:absolute;
+  left:115px;
+  top:70px;
+  width:110px;
+  height:45px;
+  background:#fde68a;
+  border:4px solid #d97706;
+  border-radius:40px;
+  text-align:center;
+}
+.pancreas::after{
+  content:"이자";
+  font-weight:bold;
+  line-height:45px;
+  color:#92400e;
+}
+.pancreaticJuice{
+  position:absolute;
+  left:220px;
+  top:90px;
+  font-size:34px;
+  animation:flow 1.2s infinite alternate;
+}
+@keyframes flow{to{left:330px; top:160px;}}
+
+.saliva{
+  position:absolute;
+  left:230px;
+  top:75px;
+  font-size:34px;
+  animation:drop 1s infinite alternate;
+}
+@keyframes drop{to{top:125px;}}
+
+.enzyme{
+  position:absolute;
+  left:200px;
+  top:230px;
+  background:#dbeafe;
+  color:#1d4ed8;
+  padding:8px 14px;
+  border-radius:15px;
+  font-weight:bold;
+  font-size:24px;
+  animation:pop .5s ease;
+}
+@keyframes pop{
+  from{transform:scale(.2); opacity:0;}
+  to{transform:scale(1); opacity:1;}
+}
+
+/* 녹말/포도당 모형 */
+.chain{
+  position:absolute;
+  left:55px;
+  top:285px;
+  width:500px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-wrap:wrap;
+}
+.hex{
+  width:36px;
+  height:36px;
+  margin:4px;
+  background:#facc15;
+  border:3px solid #ca8a04;
+  clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);
+}
+.link{
+  width:18px;
+  height:5px;
+  background:#555;
+  margin:0 -2px;
+}
+.cut{
+  width:30px;
+  height:30px;
+  font-size:30px;
+  margin:0 4px;
+  animation:pop .4s ease;
+}
+.glucoseFall .hex{
+  animation:absorb 1.5s forwards;
+}
+.blood{
+  position:absolute;
+  left:125px;
+  top:325px;
+  width:350px;
+  height:40px;
+  background:#dc2626;
+  color:white;
+  border-radius:25px;
+  line-height:40px;
+  font-weight:bold;
+}
+@keyframes absorb{
+  to{transform:translateY(70px); opacity:.35;}
+}
+</style>
+</head>
+
+<body>
+
+<h1>🍚 녹말 소화와 흡수 가상실험</h1>
+
+<div id="lab">
+  <div id="bodyMap">
+    <div id="tube"></div>
+    <div id="stomachShape"></div>
+    <div id="smallShape"></div>
+    <div id="largeShape"></div>
+    <div id="anusShape">🚽</div>
+
+    <div class="organLabel mouth">입</div>
+    <div class="organLabel esophagus">식도</div>
+    <div class="organLabel stomach">위</div>
+    <div class="organLabel smallIntestine">소장</div>
+    <div class="organLabel largeIntestine">대장</div>
+    <div class="organLabel anus">항문</div>
+  </div>
+
+  <div id="main">
+    <div id="stageTitle">1단계: 입</div>
+    <div id="scene"></div>
+    <div id="message">밥이 입으로 들어왔어요. 씹기 버튼을 눌러 잘게 부수세요.</div>
+  </div>
+</div>
+
+<div>
+  <button id="actionBtn" onclick="action()">씹기</button>
+  <button onclick="next()">다음 단계</button>
+  <button onclick="reset()">처음부터</button>
+</div>
+
+<div id="concept">
+  입: 밥은 씹히면서 잘게 부서지고, 침 속 아밀레이스가 녹말을 엿당으로 분해하기 시작합니다.
+</div>
+
+<script>
+let step = 0;
+
+const titles = [
+  "1단계: 입",
+  "2단계: 입 - 침 속 아밀레이스",
+  "3단계: 식도",
+  "4단계: 위 통과",
+  "5단계: 소장 - 이자액 아밀레이스",
+  "6단계: 소장액 - 말타아제 작용",
+  "7단계: 흡수"
+];
+
+const messages = [
+  "밥이 입으로 들어왔어요. 씹기 버튼을 눌러 잘게 부수세요.",
+  "침 속 아밀레이스가 녹말 사슬을 육각형 2개씩 잘라 엿당으로 만듭니다.",
+  "씹힌 밥이 반죽 같은 음식물이 되어 식도로 내려갑니다.",
+  "위에서는 녹말 소화가 거의 진행되지 않고 음식물이 통과합니다.",
+  "소장에서 이자액 속 아밀레이스가 남은 녹말을 엿당으로 더 분해합니다.",
+  "소장액 속 말타아제가 엿당을 포도당 하나하나로 자릅니다.",
+  "포도당이 소장 융털의 모세혈관으로 흡수됩니다."
+];
+
+const concepts = [
+  "입: 밥은 씹히면서 잘게 부서지고, 침 속 아밀레이스가 녹말을 엿당으로 분해하기 시작합니다.",
+  "입: 녹말은 포도당이 많이 연결된 큰 분자입니다. 아밀레이스는 녹말을 엿당 단위로 자릅니다.",
+  "식도: 음식물은 연동운동으로 위까지 이동합니다.",
+  "위: 위에서는 단백질 소화가 주로 일어나며, 녹말 소화는 거의 진행되지 않습니다.",
+  "소장: 이자액 속 아밀레이스가 녹말을 엿당으로 계속 분해합니다.",
+  "소장액: 말타아제는 엿당을 포도당으로 분해합니다. 말테이즈라고도 부르지만, 교과서 표현은 보통 말타아제입니다.",
+  "흡수: 포도당은 소장 융털의 모세혈관으로 흡수되어 온몸의 세포로 운반됩니다."
+];
+
+const buttons = [
+  "씹기",
+  "아밀레이스 작용",
+  "식도로 넘기기",
+  "위 통과",
+  "이자액 아밀레이스 작용",
+  "말타아제 작용",
+  "흡수하기"
+];
+
+function hex(){ return `<span class="hex"></span>`; }
+function link(){ return `<span class="link"></span>`; }
+
+function starchLong(){
+  return Array.from({length:10},(_,i)=>hex()+(i<9?link():"")).join("");
+}
+
+function maltoseCut(){
+  return hex()+link()+hex()+"<span class='cut'>✂️</span>"+
+         hex()+link()+hex()+"<span class='cut'>✂️</span>"+
+         hex()+link()+hex()+"<span class='cut'>✂️</span>"+
+         hex()+link()+hex()+"<span class='cut'>✂️</span>"+
+         hex()+link()+hex();
+}
+
+function moreMaltoseCut(){
+  return hex()+link()+hex()+"<span class='cut'>✂️</span>"+
+         hex()+link()+hex()+"<span class='cut'>✂️</span>"+
+         hex()+link()+hex()+"<span class='cut'>✂️</span>"+
+         hex()+link()+hex()+"<span class='cut'>✂️</span>";
+}
+
+function glucoseOnly(){
+  return Array.from({length:10},()=>hex()).join("");
+}
+
+function render(){
+  document.getElementById("stageTitle").innerText = titles[step];
+  document.getElementById("message").innerText = messages[step];
+  document.getElementById("concept").innerText = concepts[step];
+  document.getElementById("actionBtn").innerText = buttons[step];
+
+  const scene = document.getElementById("scene");
+
+  if(step===0){
+    scene.innerHTML = `
+      <div class="bigMouth"></div>
+      <div class="chewTop"></div>
+      <div class="chewBottom"></div>
+      <div class="food">🍚</div>
+    `;
+  }
+
+  if(step===1){
+    scene.innerHTML = `
+      <div class="bigMouth"></div>
+      <div class="saliva">💧침</div>
+      <div class="enzyme">아밀레이스 ✂️</div>
+      <div class="chain">${starchLong()}</div>
+    `;
+  }
+
+  if(step===2){
+    scene.innerHTML = `
+      <div class="esophagusScene"></div>
+      <div class="foodBolus" id="bolus"></div>
+    `;
+  }
+
+  if(step===3){
+    scene.innerHTML = `
+      <div class="stomachBig"></div>
+      <div class="chain">${maltoseCut()}</div>
+    `;
+  }
+
+  if(step===4){
+    scene.innerHTML = `
+      <div class="intestineBig"></div>
+      <div class="pancreas"></div>
+      <div class="pancreaticJuice">💧이자액</div>
+      <div class="enzyme">아밀레이스 ✂️</div>
+      <div class="chain">${maltoseCut()}</div>
+    `;
+  }
+
+  if(step===5){
+    scene.innerHTML = `
+      <div class="intestineBig"></div>
+      <div class="enzyme">말타아제 ✂️</div>
+      <div class="chain">${moreMaltoseCut()}</div>
+    `;
+  }
+
+  if(step===6){
+    scene.innerHTML = `
+      <div class="intestineBig"></div>
+      <div class="blood">모세혈관</div>
+      <div class="chain glucoseFall">${glucoseOnly()}</div>
+    `;
+  }
+}
+
+function action(){
+  const msg = document.getElementById("message");
+
+  if(step===0){
+    document.querySelector(".chewTop").classList.add("chewingTop");
+    document.querySelector(".chewBottom").classList.add("chewingBottom");
+    document.querySelector(".food").innerHTML = "🍚 🍚 🍚";
+    document.querySelector(".food").style.fontSize = "30px";
+    document.querySelector(".food").style.left = "245px";
+    msg.innerText = "입에서 밥이 잘게 씹혔어요.";
+  }
+
+  if(step===1){
+    document.querySelector(".chain").innerHTML = maltoseCut();
+    msg.innerText = "아밀레이스가 긴 녹말 사슬을 육각형 2개씩 잘랐어요. 이것이 엿당입니다.";
+  }
+
+  if(step===2){
+    document.getElementById("bolus").classList.add("downMove");
+    msg.innerText = "씹힌 밥이 반죽 같은 음식물이 되어 식도를 따라 내려갑니다.";
+  }
+
+  if(step===3){
+    msg.innerText = "위에서는 녹말이 포도당으로 분해되지 않고 거의 그대로 소장으로 이동합니다.";
+  }
+
+  if(step===4){
+    document.querySelector(".chain").innerHTML = moreMaltoseCut();
+    msg.innerText = "이자액 속 아밀레이스가 남은 녹말을 엿당으로 더 잘랐어요.";
+  }
+
+  if(step===5){
+    document.querySelector(".chain").innerHTML = glucoseOnly();
+    msg.innerText = "말타아제가 엿당의 연결을 끊어 포도당 하나하나로 만들었어요.";
+  }
+
+  if(step===6){
+    document.querySelector(".chain").classList.add("glucoseFall");
+    msg.innerText = "포도당이 모세혈관으로 흡수됩니다.";
+  }
+}
+
+function next(){
+  if(step < 6){
+    step++;
+    render();
+  }
+}
+
+function reset(){
+  step = 0;
+  render();
+}
+
+render();
+</script>
+
+</body>
+</html>
